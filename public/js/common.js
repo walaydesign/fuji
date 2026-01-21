@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ?.addEventListener("click", function () {
       this.classList.toggle("active");
       document.querySelector(".header-nav__list")?.classList.toggle("active");
+      document.querySelector(".header")?.classList.toggle("open");
     });
 
   // searchbar - open

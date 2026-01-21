@@ -58,27 +58,25 @@ $banner-ratio-mobile: 120%;
 
 .cards {
   padding: 80px 0;
-  .container {
-    max-width: 1600px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 48px;
+  .row {
+    margin-left: -50px;
+    margin-right: -50px;
+    >div {
+      padding-left: 50px;
+      padding-right: 50px;
+    }
   }
   &-item {
-    width: calc((100% - 144px) / 4);
-    display: flex;
-    align-items: center;
-    padding: 16px 40px 16px 16px;
-    border-radius: 300px;
-    border: 1px solid $gray-400;
+    margin-bottom: 72px;
     &__pic {
-      width: 120px;
-      height: 120px;
+      width: 90%;
+      padding-bottom: 90%;
       border-radius: 50%;
       position: relative;
       box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
       overflow: hidden;
+      margin: 0 auto;
+      z-index: 1;
       > img {
         position: absolute;
         width: 100%;
@@ -86,14 +84,29 @@ $banner-ratio-mobile: 120%;
         object-fit: cover;
         top: 0;
         left: 0;
+        transition: $transition;
       }
     }
     &__text {
-      width: calc(100% - 120px);
-      padding-left: 28px;
+      padding: 28px 20px 48px;
+      text-align: center;
+      position: relative;
+      z-index: 0;
+      &::after {
+        position: absolute;
+        content: "";
+        width: 100%;
+        height: calc(100% + 66px);
+        border: 1px solid $gray-300;
+        border-radius: 32px;
+        left: 0;
+        bottom: 0;
+        z-index: -1;
+        transition: $transition;
+      }
     }
     &__title {
-      font: $heading-4;
+      font: $heading-1;
       margin-bottom: 4px;
       color: $gray-950;
     }
@@ -105,6 +118,16 @@ $banner-ratio-mobile: 120%;
     &:hover {
       background-color: $primary-50;
       .cards-item {
+        &__pic {
+          img {
+            transform: scale(1.2);
+          }
+        }
+        &__text {
+          &::after {
+            background-color: $white;
+          }
+        }
         &__title {
           color: $primary-700;
         }
@@ -114,33 +137,28 @@ $banner-ratio-mobile: 120%;
       }
     }
   }
-  @media screen and (max-width: 1500px) {
-    .container {
-      gap: 32px;
-    }
-    &-item {
-      width: calc((100% - 64px) / 3);
-    }
-  }
-  @media screen and (max-width: 1199px) {
-    &-item {
-      width: calc((100% - 32px) / 2);
-    }
-  }
   @media screen and (max-width: 767px) {
-    .container {
-      gap: 20px;
+    .row {
+    margin-left: -10px;
+    margin-right: -10px;
+    >div {
+      padding-left: 10px;
+      padding-right: 10px;
     }
+  }
     &-item {
       width: 100%;
-      padding: 12px 20px 12px 12px;
+      margin-bottom: 36px;
       &__pic {
-        width: 80px;
-        height: 80px;
+        width: 80%;
+        padding-bottom: 80%;
       }
       &__text {
-        width: calc(100% - 80px);
-        padding-left: 16px;
+        padding: 16px 16px 24px;
+        &::after {
+          border-radius: 20px;
+          height: calc(100% + 32px);
+        }
       }
       &__title {
         font-size: 20px;
